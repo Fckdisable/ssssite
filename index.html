@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Влад Абрамёнок | Спортивный туризм</title>
+    <!-- Подключаем шрифт и иконки -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ---------- ОБЩИЕ СТИЛИ ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #0b0d15;
+            color: #e8eaf0;
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h2 {
+            font-size: 38px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #f7b733, #fc4a1a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* ---------- ШАПКА (HERO) С ФОНОМ ГОРЫ ---------- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: 
+                linear-gradient(rgba(11, 13, 21, 0.7), rgba(11, 13, 21, 0.8)),
+                url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            padding: 40px 0;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+            color: #fff;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #f7b733, #fc4a1a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero .subtitle {
+            font-size: 22px;
+            font-weight: 600;
+            color: #f7b733;
+            background: rgba(247, 183, 51, 0.12);
+            display: inline-block;
+            padding: 8px 32px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(247, 183, 51, 0.2);
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            color: #d0d8e8;
+            line-height: 1.8;
+        }
+
+        .hero .btn-hero {
+            display: inline-block;
+            padding: 16px 48px;
+            background: linear-gradient(135deg, #f7b733, #fc4a1a);
+            color: #fff;
+            font-weight: 700;
+            font-size: 16px;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 8px 30px rgba(252, 74, 26, 0.3);
+        }
+
+        .hero .btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(252, 74, 26, 0.5);
+        }
+
+        /* ---------- ДОСТИЖЕНИЯ С КАРТИНКАМИ ГОР ---------- */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .achieve-card {
+            background: #141a2b;
+            padding: 0;
+            border-radius: 20px;
+            border: 1px solid #222a40;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .achieve-card:hover {
+            transform: translateY(-8px);
+            border-color: #f7b733;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .achieve-card .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .achieve-card .card-content {
+            padding: 30px 25px;
+        }
+
+        .achieve-card .icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+            display: inline-block;
+            background: linear-gradient(135deg, #f7b733, #fc4a1a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .achieve-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #f0f2f8;
+        }
+
+        .achieve-card p {
+            color: #8e97b0;
+            font-size: 15px;
+        }
+
+        .achieve-card .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f7b733, #fc4a1a);
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 30px;
+            margin-top: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ---------- УВЛЕЧЕНИЯ ---------- */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .hobby-item {
+            background: #141a2b;
+            padding: 40px 30px;
+            text-align: center;
+            border-radius: 20px;
+            border: 1px solid #222a40;
+            transition: all 0.3s ease;
+        }
+
+        .hobby-item:hover {
+            transform: scale(1.03);
+            border-color: #f7b733;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .hobby-item .icon {
+            font-size: 44px;
+            margin-bottom: 20px;
+            display: inline-block;
+            background: linear-gradient(135deg, #f7b733, #fc4a1a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hobby-item h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .hobby-item p {
+            color: #8e97b0;
+            font-size: 15px;
+        }
+
+        /* ---------- ФОРМА ОБРАТНОЙ СВЯЗИ ---------- */
+        .feedback-form {
+            max-width: 620px;
+            margin: 0 auto;
+            background: #141a2b;
+            padding: 45px 40px;
+            border-radius: 24px;
+            border: 1px solid #222a40;
+        }
+
+        .feedback-form label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 14px;
+            color: #c8d0e0;
+        }
+
+        .feedback-form input,
+        .feedback-form textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            border: 1px solid #2a3450;
+            border-radius: 14px;
+            background: #0f1422;
+            color: #e8eaf0;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .feedback-form input:focus,
+        .feedback-form textarea:focus {
+            outline: none;
+            border-color: #f7b733;
+            box-shadow: 0 0 0 3px rgba(247, 183, 51, 0.1);
+        }
+
+        .feedback-form textarea {
+            height: 130px;
+            resize: vertical;
+        }
+
+        .feedback-form input::placeholder,
+        .feedback-form textarea::placeholder {
+            color: #5a6480;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 14px;
+            color: #8e97b0;
+            margin-bottom: 28px;
+        }
+
+        .checkbox-label input {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            flex-shrink: 0;
+            accent-color: #f7b733;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #f7b733, #fc4a1a);
+            color: #fff;
+            border: none;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+            width: 100%;
+            box-shadow: 0 8px 30px rgba(252, 74, 26, 0.25);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(252, 74, 26, 0.4);
+        }
+
+        .form-message {
+            display: none;
+            text-align: center;
+            padding: 18px;
+            background: rgba(46, 213, 115, 0.15);
+            color: #2ed573;
+            border-radius: 14px;
+            margin-top: 20px;
+            border: 1px solid rgba(46, 213, 115, 0.2);
+        }
+
+        .form-message.show {
+            display: block;
+        }
+
+        /* ---------- КОНТАКТЫ ---------- */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            background: #141a2b;
+            padding: 30px 20px;
+            border-radius: 20px;
+            border: 1px solid #222a40;
+            transition: border-color 0.3s;
+        }
+
+        .contact-item:hover {
+            border-color: #f7b733;
+        }
+
+        .contact-item .icon {
+            font-size: 30px;
+            margin-bottom: 14px;
+            display: inline-block;
+            background: linear-gradient(135deg, #f7b733, #fc4a1a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-item a {
+            color: #e8eaf0;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .contact-item a:hover {
+            color: #f7b733;
+        }
+
+        .contact-item p {
+            color: #8e97b0;
+            font-size: 15px;
+        }
+
+        /* ---------- ОТЗЫВЫ ---------- */
+        .review-card {
+            max-width: 700px;
+            margin: 0 auto;
+            background: #141a2b;
+            padding: 40px 45px;
+            border-radius: 24px;
+            text-align: center;
+            border: 1px solid #222a40;
+            position: relative;
+        }
+
+        .review-card .quote-icon {
+            font-size: 36px;
+            color: #f7b733;
+            opacity: 0.3;
+            margin-bottom: 14px;
+        }
+
+        .review-card blockquote {
+            font-size: 19px;
+            font-style: italic;
+            color: #d0d8e8;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .review-card .author {
+            font-weight: 700;
+            color: #f0f2f8;
+            font-size: 18px;
+        }
+
+        .review-card .author span {
+            font-weight: 400;
+            color: #8e97b0;
+            display: block;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        /* ---------- ФУТЕР ---------- */
+        footer {
+            background: #070a12;
+            padding: 30px 0;
+            border-top: 1px solid #141a2b;
+            text-align: center;
+            color: #5a6480;
+            font-size: 14px;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        footer .social-links a {
+            color: #5a6480;
+            margin: 0 10px;
+            font-size: 20px;
+            transition: color 0.3s;
+        }
+
+        footer .social-links a:hover {
+            color: #f7b733;
+        }
+
+        /* ---------- АДАПТИВНОСТЬ ---------- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 38px; }
+            .hero .subtitle { font-size: 18px; padding: 6px 20px; }
+            h2 { font-size: 28px; }
+            section { padding: 60px 0; }
+            .feedback-form { padding: 30px 20px; }
+            .review-card { padding: 30px 20px; }
+            footer .container { flex-direction: column; text-align: center; }
+            .achieve-card .card-image { height: 150px; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 30px; }
+            .hero p { font-size: 16px; }
+            .hero .btn-hero { padding: 14px 32px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HERO С ФОНОМ ГОРЫ ===== -->
+    <header class="hero">
+        <div class="container hero-content">
+            <h1>Влад <span>Абрамёнок</span></h1>
+            <div class="subtitle">Спортсмен · Путешественник · Лидер</div>
+            <p>Привет! Я Влад, профессионально занимаюсь спортивным туризмом. Этот сайт — моя визитная карточка, где я делюсь достижениями и тем, что меня вдохновляет.</p>
+            <a href="#achievements" class="btn-hero">Мои достижения</a>
+        </div>
+    </header>
+
+    <!-- ===== ДОСТИЖЕНИЯ С КАРТИНКАМИ ПРИРОДЫ ===== -->
+    <section id="achievements">
+        <div class="container">
+            <h2>Мои спортивные достижения</h2>
+            <div class="achievements-grid">
+                <!-- Достижение 1 -->
+                <div class="achieve-card">
+                    <img 
+                        src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600&h=400&fit=crop" 
+                        alt="Горный пейзаж" 
+                        class="card-image"
+                    >
+                    <div class="card-content">
+                        <div class="icon"><i class="fas fa-trophy"></i></div>
+                        <h3>Кубок России по спортивному туризму</h3>
+                        <p>Участник соревнований Кубка России. Прошёл сложнейшую дистанцию, показав высокий уровень подготовки и командной работы.</p>
+                        <span class="badge">Кубок России</span>
+                    </div>
+                </div>
+
+                <!-- Достижение 2 -->
+                <div class="achieve-card">
+                    <img 
+                        src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=600&h=400&fit=crop" 
+                        alt="Горный хребет" 
+                        class="card-image"
+                    >
+                    <div class="card-content">
+                        <div class="icon"><i class="fas fa-medal"></i></div>
+                        <h3>Первенство и Чемпионат России</h3>
+                        <p>Активный участник первенства и чемпионата России. Выступал на дистанциях различной сложности, боролся за призовые места.</p>
+                        <span class="badge">Чемпионат России</span>
+                    </div>
+                </div>
+
+                <!-- Достижение 3 -->
+                <div class="achieve-card">
+                    <img 
+                        src="https://images.unsplash.com/photo-1519681393784-d120267933ba?w=600&h=400&fit=crop" 
+                        alt="Звёздное небо в горах" 
+                        class="card-image"
+                    >
+                    <div class="card-content">
+                        <div class="icon"><i class="fas fa-flag"></i></div>
+                        <h3>Призёр Соревнований СФО</h3>
+                        <p>Стал призёром соревнований Сибирского федерального округа, подтвердив свой высокий уровень мастерства.</p>
+                        <span class="badge">СФО</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== УВЛЕЧЕНИЯ ===== -->
+    <section id="hobbies">
+        <div class="container">
+            <h2>Мои увлечения</h2>
+            <div class="hobbies-grid">
+                <div class="hobby-item">
+                    <div class="icon"><i class="fas fa-mountain"></i></div>
+                    <h3>Спортивный туризм</h3>
+                    <p>Постоянно тренируюсь, участвую в соревнованиях и покоряю новые маршруты. Это моя главная страсть.</p>
+                </div>
+                <div class="hobby-item">
+                    <div class="icon"><i class="fas fa-campground"></i></div>
+                    <h3>Походы и природа</h3>
+                    <p>Обожаю походы с палаткой, костры и ночёвки на природе. Это даёт энергию для новых свершений.</p>
+                </div>
+                <div class="hobby-item">
+                    <div class="icon"><i class="fas fa-map"></i></div>
+                    <h3>Ориентирование</h3>
+                    <p>Увлекаюсь спортивным ориентированием и картографией. Быстрое принятие решений — важная часть подготовки.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ОБРАТНАЯ СВЯЗЬ ===== -->
+    <section id="feedback">
+        <div class="container">
+            <h2>Обратная связь</h2>
+            <div class="feedback-form">
+                <form id="contactForm">
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" placeholder="Ваше имя" required>
+
+                    <label for="email">Электронная почта</label>
+                    <input type="email" id="email" placeholder="your@email.ru" required>
+
+                    <label for="message">Сообщение</label>
+                    <textarea id="message" placeholder="Напишите мне..." required></textarea>
+
+                    <div class="checkbox-label">
+                        <input type="checkbox" id="consent" required>
+                        <label for="consent">Нажимая на кнопку, вы даёте согласие на обработку персональных данных</label>
+                    </div>
+
+                    <button type="submit" class="btn-submit">Отправить</button>
+                </form>
+                <div id="formMessage" class="form-message">
+                    <i class="fas fa-check-circle" style="font-size: 24px; margin-bottom: 8px;"></i>
+                    <p>Спасибо! Ваше сообщение отправлено.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== КОНТАКТЫ ===== -->
+    <section id="contacts">
+        <div class="container">
+            <h2>Контакты</h2>
+            <p style="text-align: center; margin-bottom: 30px; color: #8e97b0;">Всегда открыт для новых знакомств и совместных проектов. Свяжитесь со мной!</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="icon"><i class="fas fa-phone"></i></div>
+                    <a href="tel:+79123456789">+7 912 345-67-89</a>
+                </div>
+                <div class="contact-item">
+                    <div class="icon"><i class="fas fa-envelope"></i></div>
+                    <a href="mailto:dlv123469@gmail.com">dlv123469@gmail.com</a>
+                </div>
+                <div class="contact-item">
+                    <div class="icon"><i class="fas fa-map-pin"></i></div>
+                    <p>г. Иркутск, ул. Ленина, д. 1</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ОТЗЫВЫ ===== -->
+    <section id="reviews">
+        <div class="container">
+            <h2>Отзывы</h2>
+            <div class="review-card">
+                <div class="quote-icon"><i class="fas fa-quote-left"></i></div>
+                <blockquote>Настоящий профессионал! Отличная физическая подготовка и командный дух. Рекомендую как надёжного партнёра в любом походе!</blockquote>
+                <div class="author">
+                    Куксенко Леонид
+                    <span>Тренер по спортивному туризму</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ФУТЕР ===== -->
+    <footer>
+        <div class="container">
+            <span>© 2026 Влад Абрамёнок</span>
+            <div class="social-links">
+                <a href="https://t.me/faaa4e" target="_blank"><i class="fab fa-telegram"></i></a>
+                <a href="https://vk.ru/banihop1" target="_blank"><i class="fab fa-vk"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== СКРИПТ ===== -->
+    <script>
+        // Плавный скролл
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Обработка формы
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            const consent = document.getElementById('consent').checked;
+
+            if (name && email && message && consent) {
+                document.getElementById('formMessage').classList.add('show');
+                this.reset();
+                setTimeout(() => {
+                    document.getElementById('formMessage').classList.remove('show');
+                }, 5000);
+            } else {
+                alert('Пожалуйста, заполните все поля и дайте согласие на обработку данных.');
+            }
+        });
+    </script>
+</body>
+</html>
